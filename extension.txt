@@ -1,0 +1,14 @@
+This extension transforms Animator into a parametric curve, spirograph, and custom color studio across both the programming language and the interactive user interface:
+1. We added 4 new shape variants to the language and renderer while preserving Point, Line, and Path unchanged for full compatibility:
+- Circle(center: Point, radius: Int): a smooth 64-segment closed circle around a center point.
+- RegularPolygon(center: Point, radius: Int, sides: Int): generates any regular n-gon (triangles, hexagons, stars/polygons) rotated upright.
+- Bezier(p0: Point, p1: Point, p2: Point): evaluates a 32-step quadratic Bezier curve from p0 to p2 pulled toward control point p1.
+- Colored(shape: Shape, hue: Int): wraps any shape in a user-specified HSL hue (0 to 360 degreed), letting programs generate smooth rainbow gradients and custom color themes without needing string literals.
+
+2. We added integer-scaled trignometric and geometric built-ins to the global frame:
+- sin(degrees: Int) -> Int anf cos(degreed: Int) -> Int, returnng values scaled by 1000(from -1000 to 1000) so users can write pure-integar parametric equations, spirals, and roses wihtout floating-point types.
+- sqrt(n: Int) -> Int and clamp(val: Int, min: Int, max: Int) -> Int for radial distance calculations and safe parameter bounding.
+
+3. We added interactive UI enhancements and new gallery presets:
+- A color Theme selector (Midnight, Blueprint, Sunset, Neon) and a live path & Frae counter badge in the control panel.
+- Two new built in gallery presents("spirograph_rose" and "bezier_lotus") showcasing custom colored shapes, circles, regularpolygons, and bezier curves.
